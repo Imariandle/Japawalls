@@ -1,0 +1,519 @@
+@font-face {
+    font-family: 'Shuriken';
+    src: url('/assets/fonts/The\ Last\ Shuriken.otf');
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100%;
+    padding: max(10px, env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px))
+        max(10px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
+    font-family: Arial, sans-serif;
+    background: linear-gradient(10deg, #b988e4, #977dff);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-blend-mode: multiply;
+}
+
+body:has(.anime-select) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+a {
+    text-decoration: none;
+    color: #fff;
+}
+a.is-active {
+    color: rgb(107, 5, 125);
+}
+a:active {
+    color: #4b0d6a;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+li {
+    margin: 10px;
+}
+
+.anime-select li {
+    margin: 0;
+    text-align: center;
+}
+
+.anime-select > ul {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+a.anime-pick {
+    position: relative;
+    z-index: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0.35em clamp(2rem, min(8vw, 12vh), 4.25rem);
+    margin: 0;
+    isolation: isolate;
+    color: #fff;
+    text-decoration: none;
+}
+a.anime-pick.is-active {
+    color: rgb(107, 5, 125);
+}
+
+a.anime-pick.is-active {
+    outline: none;
+    color: rgb(107, 5, 125);
+    transform: scale(1.05);
+    transition: all 0.2s ease; 
+}
+
+.anime-pick__label {
+    position: relative;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.hover-sprite {
+    position: absolute;
+    width: clamp(48px, min(18vw, 16vh), 88px);
+    height: clamp(48px, min(18vw, 16vh), 88px);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 1;
+    filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.32));
+    transition: opacity 0.35s ease;
+}
+
+.anime-pick.is-active .hover-sprite {
+    opacity: 1;
+    animation: hover-float 2.4s ease-in-out infinite;
+}
+
+.anime-pick.is-active .hover-sprite--tl {
+    animation-delay: 0s;
+}
+.anime-pick.is-active .hover-sprite--tr {
+    animation-delay: 0.12s;
+}
+.anime-pick.is-active .hover-sprite--bl {
+    animation-delay: 0.24s;
+}
+.anime-pick.is-active .hover-sprite--br {
+    animation-delay: 0.36s;
+}
+
+
+.anime-pick.is-active .hover-sprite {
+    opacity: 1;
+    animation: hover-float 2.4s ease-in-out infinite;
+}
+
+.anime-pick.is-active .hover-sprite--tl {
+    animation-delay: 0s;
+}
+.anime-pick.is-active .hover-sprite--tr {
+    animation-delay: 0.12s;
+}
+.anime-pick.is-active .hover-sprite--bl {
+    animation-delay: 0.24s;
+}
+.anime-pick.is-active .hover-sprite--br {
+    animation-delay: 0.36s;
+}
+
+
+.hover-sprite--tl {
+    top: 50%;
+    left: 0;
+    transform: translate(-32%, -54%);
+    background-image: var(--hover-tl);
+    --fx: -32%;
+    --fy: -54%;
+    --fx2: -38%;
+    --fy2: -60%;
+    --rot0: -4deg;
+    --rot1: 5deg;
+}
+.hover-sprite--tr {
+    top: 50%;
+    right: 0;
+    transform: translate(32%, -54%);
+    background-image: var(--hover-tr);
+    --fx: 32%;
+    --fy: -54%;
+    --fx2: 38%;
+    --fy2: -60%;
+    --rot0: 4deg;
+    --rot1: -5deg;
+}
+.hover-sprite--bl {
+    top: 50%;
+    left: 0;
+    transform: translate(-32%, 6%);
+    background-image: var(--hover-bl);
+    --fx: -32%;
+    --fy: 6%;
+    --fx2: -38%;
+    --fy2: 12%;
+    --rot0: 3deg;
+    --rot1: -6deg;
+}
+.hover-sprite--br {
+    top: 50%;
+    right: 0;
+    transform: translate(32%, 6%);
+    background-image: var(--hover-br);
+    --fx: 32%;
+    --fy: 6%;
+    --fx2: 38%;
+    --fy2: 12%;
+    --rot0: -3deg;
+    --rot1: 6deg;
+}
+
+@keyframes hover-float {
+    0%,
+    100% {
+        transform: translate(var(--fx), var(--fy)) rotate(var(--rot0)) scale(1);
+    }
+    50% {
+        transform: translate(var(--fx2), var(--fy2)) rotate(var(--rot1)) scale(1.03);
+    }
+}
+
+.anime-pick--naruto {
+    --hover-tl: url('/assets/images/Naruto/narutopng.png');
+    --hover-tr: url('/assets/images/Naruto/Minatopng.png');
+    --hover-bl: url('/assets/images/Naruto/SasukeUchihaPNG.png');
+    --hover-br: url('/assets/images/Naruto/itachipng.png');
+}
+.anime-pick--onepiece {
+    --hover-tl: url('/assets/images/OnePiece/ace.png');
+    --hover-tr: url('/assets/images/OnePiece/trafalaw.png');
+    --hover-bl: url('/assets/images/OnePiece/luffygear5.png');
+    --hover-br: url('/assets/images/OnePiece/brokeshocked.png');
+}
+.anime-pick--demon {
+    --hover-tl: url('/assets/images/DemonSlayer/TanjiroPNG.png');
+    --hover-tr: url('/assets/images/DemonSlayer/ZenitsuPNG.png');
+    --hover-bl: url('/assets/images/DemonSlayer/GiyuPNG.png');
+    --hover-br: url('/assets/images/DemonSlayer/AkazaPNG.png');
+}
+.anime-pick--jujutsu {
+    --hover-tl: url('/assets/images/JJK/GetPNG.png');
+    --hover-tr: url('/assets/images/JJK/SukunaPNG.png');
+    --hover-bl: url('/assets/images/JJK/TojiPNG.png');
+    --hover-br: url('/assets/images/JJK/YutaPNG.png');
+}
+.anime-pick--tokyo {
+    --hover-tl: url('/assets/images/TokyoGhoul/KanekiPNG.png');
+    --hover-tr: url('/assets/images/TokyoGhoul/ToukaPNG.png');
+    --hover-bl: url('/assets/images/TokyoGhoul/knifePNG.png');
+    --hover-br: url('/assets/images/TokyoGhoul/dumbPNG.png');
+}
+
+.anime-select {
+    font-family: 'Shuriken';
+    font-size: 43px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    margin: 0 auto;
+    padding: clamp(12px, 3vw, 20px) clamp(12px, 4vw, 24px);
+    color: #fff;
+    width: 100%;
+    max-width: min(100%, 100vw);
+    overflow: visible;
+    flex: 0 1 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .anime-pick.is-active .hover-sprite {
+        animation: none;
+    }
+}
+
+/* —— wallpaper pages —— */
+
+body.page-wall {
+    color: #fff;
+    min-height: 100%;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.wall-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem clamp(1rem, 4vw, 1.75rem);
+    font-family: 'Shuriken', Arial, sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.9);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.wall-header__brand {
+    font-weight: normal;
+    color: #fff;
+}
+
+.wall-header__sep {
+    opacity: 0.4;
+}
+
+.wall-header__here {
+    color: rgba(255, 255, 255, 0.65);
+    font-weight: normal;
+}/* ── CAROUSEL WRAPPER ── */
+.carousel-wrapper {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 24px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+  
+  /* ── TRACK CONTAINER ── */
+  .carousel-track-container {
+    width: 100%;
+    height: 360px;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  /* ── TRACK ── */
+  .carousel-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+  
+    /* Kill text selection and image dragging during drag */
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  
+  .carousel-track.dragging {
+    cursor: grabbing;
+  }
+  
+  /* ── SLIDES ── */
+  .slide {
+    position: absolute;
+    border-radius: 16px;
+    overflow: hidden;
+  
+    /* ALL properties that change must be listed here for animation to work */
+    transition:
+      left      0.5s cubic-bezier(0.22, 0.68, 0, 1.2),
+      top       0.5s cubic-bezier(0.22, 0.68, 0, 1.2),
+      width     0.5s cubic-bezier(0.22, 0.68, 0, 1.2),
+      height    0.5s cubic-bezier(0.22, 0.68, 0, 1.2),
+      opacity   0.5s ease,
+      box-shadow 0.5s ease,
+      filter    0.5s ease,
+      transform 0.5s cubic-bezier(0.22, 0.68, 0, 1.2);
+  
+    will-change: left, top, width, height, opacity, filter;
+  }
+  
+  .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+    -webkit-user-drag: none;   /* prevents image ghost on drag in Chrome/Safari */
+    user-drag: none;
+  }
+  
+  .slide.active {
+    z-index: 10;
+    box-shadow:
+      0 0 0 2px #e040fb,
+      0 0 40px rgba(224, 64, 251, 0.5),
+      0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+  
+  .slide.side {
+    z-index: 5;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  }
+  
+  .slide.hidden {
+    z-index: 1;
+    pointer-events: none;
+  }
+  
+  /* ── DOWNLOAD BADGE ── */
+  .download-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(26, 10, 46, 0.75);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(224, 64, 251, 0.4);
+    color: #e040fb;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    z-index: 20;
+    text-transform: uppercase;
+  }
+  
+  .slide.active:hover .download-badge {
+    opacity: 1;
+  }
+  
+  /* ── NAV ROW ── */
+  .nav-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  
+  .nav-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    background: rgba(26, 10, 46, 0.5);
+    backdrop-filter: blur(8px);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    flex-shrink: 0;
+  }
+  
+  .nav-btn:hover {
+    border-color: #e040fb;
+    background: rgba(224, 64, 251, 0.2);
+    transform: scale(1.08);
+  }
+  
+  .nav-btn:active {
+    transform: scale(0.95);
+  }
+  
+  /* ── DOTS ── */
+  .dots {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: width 0.3s, background 0.3s, border-radius 0.3s;
+  }
+  
+  .dot.active {
+    width: 28px;
+    border-radius: 4px;
+    background: #e040fb;
+  }
+  
+  /* ── SHORTCUT HINT ── */
+  .shortcut-hint {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.45);
+    letter-spacing: 1px;
+    margin-top: 4px;
+    text-align: center;
+  }
+  
+  .shortcut-hint kbd {
+    background: rgba(26, 10, 46, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 11px;
+    color: #e040fb;
+  }
+  
+  /* ── DOWNLOAD FLASH ── */
+  .download-flash {
+    position: fixed;
+    top: 70px;
+    right: 24px;
+    background: rgba(26, 10, 46, 0.9);
+    border: 1px solid #e040fb;
+    color: #f0e6ff;
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 13px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(224, 64, 251, 0.4);
+    transform: translateY(-10px);
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+    z-index: 200;
+    text-transform: uppercase;
+  }
+  
+  .download-flash.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
