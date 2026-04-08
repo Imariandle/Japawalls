@@ -165,7 +165,7 @@ MIT — use it, fork it, build on it. Credit appreciated but not required.
 
 - Wallpaper images belong to their respective artists and studios
 - *The Last Shuriken* font by its respective author
-- Built by [@your-username](https://github.com/Imariandle)
+- Built by [@Imariandle](https://github.com/Imariandle)
 
 ---
 
