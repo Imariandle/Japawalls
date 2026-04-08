@@ -215,10 +215,10 @@ a.anime-pick.is-active {
     --hover-br: url('/assets/images/Naruto/itachipng.png');
 }
 .anime-pick--onepiece {
-    --hover-tl: url('/assets/images/OnePiece/ace.png');
-    --hover-tr: url('/assets/images/OnePiece/trafalaw.png');
-    --hover-bl: url('/assets/images/OnePiece/luffygear5.png');
-    --hover-br: url('/assets/images/OnePiece/brokeshocked.png');
+    --hover-tl: url('/assets/images/onepiece/ace.png');
+    --hover-tr: url('/assets/images/onepiece/trafalaw.png');
+    --hover-bl: url('/assets/images/onepiece/brokeshocked.png');
+    --hover-br: url('/assets/images/onepiece/luffygear5.png');
 }
 .anime-pick--demon {
     --hover-tl: url('/assets/images/DemonSlayer/TanjiroPNG.png');
